@@ -1,3 +1,3 @@
-#Component usage
+# Component usage
 
-+[DocList](https://github.com/screw123/chassis2/wiki/DocList)
++ [DocList](https://github.com/screw123/chassis2/wiki/DocList)
