@@ -1,4 +1,4 @@
-`<DocList1
+    <DocList1
 						cardTitle='所有報銷'
 						table='claims'
 						query='claims.ALL'
@@ -16,4 +16,3 @@
 						setSnackBarMsg={this.props.setSnackBarMsg}
 						setSnackBarAction={this.props.setSnackBarAction}
 					/>
-`
