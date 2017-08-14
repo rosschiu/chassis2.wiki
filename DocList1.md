@@ -1,3 +1,5 @@
+This is the standard DocList, also use for admin module
+
 ```javascript
 <DocList1
 	cardTitle='所有報銷'
