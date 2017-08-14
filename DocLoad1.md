@@ -17,3 +17,6 @@ Standard DocLoad that also use by admin module
 	setSnackBarAction={this.props.setSnackBarAction}
 />
 ```
+
+### includeFields:
+If autocomplete is to be included, need to make sure underlying fields also included, otherwise changeDoc will remove wrong fields from store.fields and store.subTableFields
