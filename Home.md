@@ -1,1 +1,1 @@
-Welcome to the chassis2 wiki!
+Component usage
