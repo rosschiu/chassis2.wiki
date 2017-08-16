@@ -23,56 +23,18 @@ const publishSpec = [
 
 Business.attachSchema(new SimpleSchema(BusinessSchema));
 
-export const newBusiness 
+//Following mainly for admin, user functions should not need to call these
+export const newBusiness  
 
 export const updateBusiness
 
-export const deleteBusiness = new ValidatedMethod({
-	name: 'Business.deleteBusiness',
-	mixins:  [LoggedInMixin, CallPromiseMixin],
-	checkRoles: {
-		roles: ['system.admin'],
-		rolesError: { error: 'accessDenied', message: '用戶權限不足'}
-	},
-	checkLoggedInError: { error: 'notLoggedIn', message: '用戶未有登入'},
-	validate() {},
-	run(args) {
-		if (Meteor.isServer) {
-			try {
-				const a= Business.remove(args);
-				return '移除了'+a+'張文件';
-			 }
-			catch(err) { throw new Meteor.Error('delete-failed', err.message) }
-		}
-	}
-});
+export const deleteBusiness
 
-export const downloadBusiness = new ValidatedMethod({
-	name: 'Business.downloadBusiness',
-	mixins:  [LoggedInMixin, CallPromiseMixin],
-	checkLoggedInError: { error: 'notLoggedIn', message: '用戶未有登入'},
-	validate() {},
-	run({query, filter}) {
-		if (Meteor.isServer) {
-			try { return Business.find(Object.assign({}, publishSpec.find((i) => { return i.name===query }).filter, filter)).fetch() }
-			catch(err) { throw new Meteor.Error('download-failed', err.message) }
-		}
-	}
-});
+export const downloadBusiness
 
-export const qtyBusiness = new ValidatedMethod({
-	name: 'Business.qtyBusiness',
-	mixins:  [LoggedInMixin, CallPromiseMixin],
-	checkLoggedInError: { error: 'notLoggedIn', message: '用戶未有登入'},
-	validate() {},
-	run({query, filter}) {
-		if (Meteor.isServer) {
-			try { return Business.find(Object.assign({}, publishSpec.find((i) => { return i.name===query }).filter, filter)).count() }
-			catch(err) { throw new Meteor.Error('qty-failed', err.message) }
-		}
-	}
-});
+export const qtyBusiness
 
+//This is the standard boilerplate to publish the list specified in "publishSpec"
 if (Meteor.isServer) {
 	publishSpec.forEach((spec) => {
 		Meteor.publish(spec.name, function(args) {
@@ -84,28 +46,11 @@ if (Meteor.isServer) {
 		});
 	});
 
-	Meteor.publish('business.getBusiness', function(docId) {
-		const d_cursor = Business.find({_id: docId});
-		if (Roles.userIsInRole(this.userId, 'system.admin')) { return d_cursor }
-		else { throw new Meteor.Error('accessDenied', '用戶權限不足 @ business.getBusiness, requester: '+this.userId) }
-	});
+
+	Meteor.publish('business.getBusiness', ...) //This is mainly for admin
 }
 
-export const businessList = new ValidatedMethod({
-	name: 'business.list',
-	mixins:  [LoggedInMixin, CallPromiseMixin],
-	checkLoggedInError: {
-		error: 'notLoggedIn',
-		message: '用戶未有登入'
-	},
-	validate() { },
-	run() {
-		if (Meteor.isServer) {
-			try { return Business.find({isActive: true}, {fields: {"code": 1}}).fetch() }
-			catch(err) { throw new Meteor.Error('list-fetch-failed', err.message) }
-		}
-	}
-});
+export const businessList //This is for autocomplete.
 
 export default Business;
 ```
