@@ -1,3 +1,4 @@
+```javascript
 import { Mongo } from 'meteor/mongo';
 import { Meteor } from 'meteor/meteor';
 
@@ -107,3 +108,4 @@ export const businessList = new ValidatedMethod({
 });
 
 export default Business;
+```
