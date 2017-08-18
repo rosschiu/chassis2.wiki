@@ -13,6 +13,8 @@ case 'longText': //Also a string, but in react component it should support multi
 
 case 'user': //Same as 'sysID', but should always represent a user.  in react component it will generate a "UserChip" as display, or Autocomplete for in edit mode
 
+case 'roles': //special type of field that only used in admin module, only representing the meteor roles structure in meteor account module.
+
 case 'list': //always string.  in schema it should contain an array of allowedValues.  In react component it's a selectField
 
 case 'foreignList': //Same as list, but list of allowedValues is generated from a query
@@ -32,5 +34,6 @@ case 'status': //Special type of number, representing a status code.  Autocomple
 case 'boolean': //Boolean
 
 case 'autocomplete': //Is a virtual field that update it's represented "key" and "value" at the same time.  Basically only used in a case that both an ID and the string representation needs both be recorded.
+
 
 ```
