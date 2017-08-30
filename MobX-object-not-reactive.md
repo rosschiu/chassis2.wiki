@@ -1,0 +1,1 @@
+https://alexhisen.gitbooks.io/mobx-recipes/content/use-extendobservable-sparingly.html
