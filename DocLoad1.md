@@ -19,7 +19,9 @@ Standard DocLoad that also use by admin module
 ```
 
 ### includeFields:
-If autocomplete is to be included, need to make sure underlying fields also included, otherwise changeDoc will remove wrong fields from store.fields and store.subTableFields
+If autocomplete is to be included, need to make sure underlying fields also included, otherwise changeDoc will remove wrong fields from store.fields and store.subTableFields.
+
+Beware the array of field names should be kept in a store and be referenced, otherwise may lead to infinite render loop
 
 ### customFields:
 Normally DocLoad1 will create its own mobX DocLoad_store instance.
