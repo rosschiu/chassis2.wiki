@@ -1,3 +1,4 @@
+```javascript
 import React, { Component } from 'react';
 import { Meteor } from 'meteor/meteor';
 import ReactDOM from 'react-dom';
@@ -154,3 +155,4 @@ let tableHandle;
 	}
 }
 //fixme to connect docLoadPath to claims/DocList to finish the testing part
+```
