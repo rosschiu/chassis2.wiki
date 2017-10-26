@@ -19,7 +19,7 @@ case 'list': //always string.  in schema it should contain an array of allowedVa
 
 case 'foreignList': //Same as list, but list of allowedValues is generated from a query
 
-case 'array': //an array object of string
+case 'array': //an array object of string.  In MongoDB will store as a string after JSON.stringify().  After load from Mongo will need JSON.parse() in order to use in UI.
 
 case 'numID': //numeric ID that represents a document sequential number generated from autoincrement mechanism
 
